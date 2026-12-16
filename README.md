@@ -9,6 +9,7 @@
 1. 지금 저장소에서 **예전 파일을 지워요**: `index.html`, `catalog.html`, `auth.html`, `images` 폴더 안 파일 8개.
    - 파일을 열고 오른쪽 위 ⋯ → **Delete file** → Commit.
 2. 이 zip을 풀어서 나온 파일·폴더를 전부 올려요. (`api`, `lib`, `data`, `templates`, `public`, `vercel.json`, `package.json`, `README.md`)
+   - 이번에 새로 생긴 파일: `api/bbaton.js`, `lib/session.js`, `templates/adult.html`
    - `api/index.js`, `api/auth.js`, `vercel.json`은 같은 이름이라 덮어쓰기 돼요.
    - 폰에서 폴더째 올리기가 안 되면, 폴더마다 들어가서 **Add file → Upload files**로 올려요. (예: `lib` 폴더 안에 `store.js`, `http.js`)
 
@@ -29,6 +30,25 @@ Settings → Environment Variables
 1. `주소/admin` → PIN 입력 → 기존 상품 84개가 그대로 보이면 성공이에요. (처음 열 때 기존 상품·파트너가 자동으로 들어가요)
 2. **설정** 탭 → 행사 캘린더 주소를 넣고 저장 → 카탈로그 탭 줄에 📅 행사 일정 버튼이 생겨요.
 3. 폰 크롬 메뉴 → **홈 화면에 추가**로 관리 화면을 앱처럼 쓸 수 있어요.
+
+## 5. 성인인증 (비바톤) 붙이기
+손님 흐름: **비바톤 성인인증 → 카탈로그** (비밀번호 없음). 한 번 인증하면 30일 동안 다시 안 물어봐요.
+비바톤은 이름·전화번호 없이 성인 여부만 넘겨줘요. 무료예요.
+
+1. https://bauth.bbaton.com/client/signUp 에서 API 연결 신청 → **Client ID / Secret Key** 발급.
+2. Redirect URL에 **`https://catalog-azure-five.vercel.app/api/bbaton`** 을 등록해요. (글자 하나라도 다르면 "사이트에 연결할 수 없음"이 떠요)
+3. Vercel 환경변수 추가 → Redeploy
+
+| 이름 | 값 |
+|---|---|
+| `BBATON_CLIENT_ID` | 발급받은 Client ID |
+| `BBATON_CLIENT_SECRET` | 발급받은 Secret Key |
+| `SESSION_SECRET` | 아무 긴 영어·숫자 (선택, 넣으면 더 안전해요) |
+| `BBATON_REDIRECT_URI` | (선택) 주소를 직접 정하고 싶을 때만. 비우면 2번 주소를 써요 |
+
+- 두 값이 들어가는 순간 성인인증이 켜지고 비밀번호는 더 안 받아요. 빼면 꺼지고 예전처럼 비밀번호로 막아요.
+- 비밀번호도 같이 받고 싶으면 관리자 화면 **설정 → 🔞 성인인증 → 비밀번호도 같이 받기**를 켜요.
+- 인증하면 예전의 '예, 만 19세 이상입니다' 창은 더 안 떠요.
 
 ## 쓰는 법
 - **새 상품**: 오른쪽 아래 ＋ 버튼. 새 상품은 목록 맨 위에 들어가요.

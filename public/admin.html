@@ -139,6 +139,7 @@ main { max-width: 760px; margin: 0 auto; padding: 16px 16px 120px; }
 .toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%) translateY(20px); background: #222; border: 1px solid #444; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: .86rem; opacity: 0; transition: .25s; z-index: 100; pointer-events: none; max-width: calc(100% - 32px); text-align: center; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 .toast.bad { background: #3a0f18; border-color: var(--danger); }
+.envok { color: var(--ok); } .envno { color: var(--danger); }
 .fab { position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 30; border-radius: 999px; padding: 14px 20px; box-shadow: 0 6px 24px rgba(255,45,155,.35); }
 </style>
 </head>
@@ -212,6 +213,15 @@ main { max-width: 760px; margin: 0 auto; padding: 16px 16px 120px; }
         <div class="field"><label for="sMat">재질</label><textarea id="sMat" rows="6"></textarea>
           <div class="help">'기타재질'은 카탈로그에 '기타'로 보여요.</div></div>
         <button class="btn btn-primary btn-block" id="saveLists">저장</button>
+      </div>
+
+      <div class="card">
+        <h3>🔞 성인인증 (비바톤)</h3>
+        <p id="envState"></p>
+        <div class="toggles" style="margin-bottom:14px">
+          <label class="toggle"><div>비밀번호도 같이 받기<small>기본은 꺼짐: 비바톤 성인인증만 하고 들어와요. 켜면 인증 전에 비밀번호도 물어봐요</small></div><span class="switch"><input type="checkbox" id="sPwOn"><i></i></span></label>
+        </div>
+        <button class="btn btn-primary btn-block" id="saveAdult">저장</button>
       </div>
 
       <div class="card">
@@ -654,6 +664,10 @@ function renderSettings() {
   $('#sCal').value = s.calendarUrl || ''; $('#sCalLabel').value = s.calendarLabel || '';
   $('#sUso').value = (s.usoList || []).join('\n'); $('#sMat').value = (s.matList || []).join('\n');
   $('#sPw').value = s.password || '';
+  const on = !!(S.env || {}).bbaton;
+  $('#envState').innerHTML = on ? '비바톤 성인인증 <b class="envok">켜짐</b> · 손님은 성인인증만 하고 들어와요.'
+    : '비바톤 성인인증 <b class="envno">꺼짐</b> · 지금은 비밀번호로 막고 있어요. Vercel 환경변수 BBATON_CLIENT_ID, BBATON_CLIENT_SECRET을 넣으면 켜져요.';
+  $('#sPwOn').checked = s.passwordRequired === true; $('#sPwOn').disabled = !on;
 }
 async function saveSettings(part, msg) {
   try { S.settings = (await api('saveSettings', { settings: part })).settings; renderSettings(); toast(msg || '저장했어요'); }
@@ -661,6 +675,7 @@ async function saveSettings(part, msg) {
 }
 const lines = (id) => $(id).value.split('\n').map(s => s.trim()).filter(Boolean);
 $('#saveCal').onclick = () => saveSettings({ calendarUrl: $('#sCal').value.trim(), calendarLabel: $('#sCalLabel').value.trim() });
+$('#saveAdult').onclick = () => saveSettings({ passwordRequired: $('#sPwOn').checked });
 $('#saveLists').onclick = () => saveSettings({ usoList: lines('#sUso'), matList: lines('#sMat') });
 $('#savePw').onclick = () => {
   const pw = $('#sPw').value.trim();

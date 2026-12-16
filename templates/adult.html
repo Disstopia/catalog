@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>디스토피아 · 성인인증</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Noto Sans KR', sans-serif; background: #0a0a0a; color: #eee;
+  min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1rem;
+}
+.card {
+  background: #1a1a1a; border: 1px solid #333; border-radius: 16px;
+  padding: 2.25rem 1.75rem; max-width: 360px; width: 100%; text-align: center;
+}
+.mark {
+  width: 64px; height: 64px; border-radius: 50%; border: 4px solid #e0263a; color: #fff;
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 1.1rem;
+  font-weight: 700; font-size: 1.5rem; background: #2a0a10;
+}
+.title { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.6rem; }
+.law {
+  font-size: 0.78rem; color: #aaa; line-height: 1.7; background: #111; border: 1px solid #2a2a2a;
+  border-radius: 10px; padding: 0.85rem; margin-bottom: 1.25rem; text-align: left; word-break: keep-all;
+}
+.btn {
+  display: block; width: 100%; padding: 0.9rem; border-radius: 10px; border: none; cursor: pointer;
+  background: linear-gradient(135deg, #e05c97, #c04080); color: #fff; font-size: 1rem; font-weight: 700;
+  text-decoration: none; font-family: inherit;
+}
+.btn:hover { opacity: 0.9; }
+.out { display: block; margin-top: 0.75rem; color: #777; font-size: 0.8rem; text-decoration: none; }
+.msg { margin-top: 0.9rem; font-size: 0.82rem; color: #e05c97; min-height: 1.2em; line-height: 1.6; }
+.hint { margin-top: 1.1rem; font-size: 0.74rem; color: #666; line-height: 1.7; word-break: keep-all; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="mark">19</div>
+  <p class="title">성인인증이 필요해요</p>
+  <div class="law">
+    이 정보내용은 청소년유해매체물로서 「정보통신망 이용촉진 및 정보보호 등에 관한 법률」 및
+    「청소년 보호법」에 따라 <strong>19세 미만의 청소년이 이용할 수 없습니다.</strong>
+  </div>
+  <a class="btn" href="/api/bbaton">비바톤으로 성인인증하기</a>
+  <a class="out" href="https://www.google.com">19세 미만 나가기</a>
+  <p class="msg" id="msg"></p>
+  <p class="hint">
+    비바톤은 이름·전화번호를 저희에게 넘기지 않고 <strong>성인 여부만</strong> 알려주는 익명 인증이에요.
+    처음 한 번만 휴대폰 본인확인 후 비바톤 계정을 만들면, 다음부터는 로그인만 하면 돼요.
+  </p>
+</div>
+<script>
+const why = new URLSearchParams(location.search).get('adult');
+const text = {
+  no: '만 19세 이상만 들어올 수 있어요.',
+  cancel: '인증을 취소했어요. 다시 시도해 주세요.',
+  expired: '인증 시간이 지났어요. 다시 시도해 주세요.',
+  error: '인증 중 오류가 났어요. 잠시 후 다시 시도하거나 카카오채널로 문의해 주세요.',
+}[why];
+if (text) document.getElementById('msg').textContent = text;
+</script>
+</body>
+</html>

@@ -4,6 +4,7 @@ import {
   getProducts, saveProducts, getPartners, savePartners, getSettings, saveSettings,
   putImage, delImage, checkPin, setPin, usingMemory,
 } from '../lib/store.js';
+import { bbatonOn } from '../lib/session.js';
 import { readBody, ipOf, json } from '../lib/http.js';
 
 const str = (v, max) => String(v ?? '').trim().slice(0, max);
@@ -87,7 +88,7 @@ export default async function handler(req, res) {
     if (a === 'load') {
       const [products, partners, settings] = await Promise.all([getProducts(), getPartners(), getSettings()]);
       const { salt, ...pub } = settings;
-      return json(res, 200, { products, partners, settings: pub, memory: usingMemory });
+      return json(res, 200, { products, partners, settings: pub, memory: usingMemory, env: { bbaton: bbatonOn() } });
     }
 
     if (a === 'saveProduct') {
@@ -149,6 +150,7 @@ export default async function handler(req, res) {
       if ('calendarLabel' in v) next.calendarLabel = str(v.calendarLabel, 30) || '📅 행사 일정';
       if ('usoList' in v) next.usoList = strList(v.usoList, 30, 20);
       if ('matList' in v) next.matList = strList(v.matList, 30, 20);
+      if ('passwordRequired' in v) next.passwordRequired = v.passwordRequired === true;
       if ('password' in v) {
         const pw = str(v.password, 40);
         if (pw.length < 3) throw new Error('카탈로그 비밀번호는 3글자 이상이어야 해요.');

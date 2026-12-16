@@ -1489,7 +1489,7 @@ function exitSite() {
   window.location.href = 'https://www.google.com';
 }
 // Check session on load
-if (sessionStorage.getItem('age_verified') === '1') {
+if (CAT.adultVerified || sessionStorage.getItem('age_verified') === '1') {
   document.getElementById('age-overlay').classList.add('hidden');
 }
 

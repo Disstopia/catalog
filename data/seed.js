@@ -1,6 +1,7 @@
 // 처음 배포할 때 한 번만 쓰는 기존 카탈로그 데이터예요. 이후에는 관리자 화면에서 관리해요.
 export const DEFAULT_SETTINGS = {
  "password": "disfur",
+ "passwordRequired": false,
  "calendarUrl": "",
  "calendarLabel": "📅 행사 일정",
  "usoList": [
